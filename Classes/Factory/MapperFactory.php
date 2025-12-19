@@ -13,7 +13,7 @@ use Wwwision\ImportService\Preset;
 #[Flow\Scope('singleton')]
 final class MapperFactory
 {
-    protected function __construct(
+    public function __construct(
         private readonly EelEvaluator $eelEvaluator,
     )
     {
