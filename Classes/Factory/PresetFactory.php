@@ -17,7 +17,7 @@ use Wwwision\ImportService\Preset;
 final class PresetFactory
 {
 
-    protected function __construct(
+    public function __construct(
         private readonly ObjectManagerInterface $objectManager,
         private readonly MapperFactory $mapperFactory,
     )
