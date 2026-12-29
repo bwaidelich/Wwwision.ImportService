@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace Wwwision\ImportService;
 
+use Neos\Flow\Core\Bootstrap;
 use Neos\Utility\TypeHandling;
 use Wwwision\ImportService\DataSource\DataSourceInterface;
 use Wwwision\ImportService\DataTarget\DataTargetInterface;
@@ -43,7 +44,8 @@ final class Preset
         $records = $this->dataSource->load();
         if (isset($this->options['dataProcessor'])) {
             [$className, $methodName] = explode('::', $this->options['dataProcessor'], 2);
-            $records = \call_user_func([new $className(), $methodName], $records);
+            $dataProcessor = Bootstrap::$staticObjectManager->get($className);
+            $records = \call_user_func([$dataProcessor, $methodName], $records);
             if (!$records instanceof DataRecords) {
                 throw new \RuntimeException(sprintf('The "dataProcessor" must return an instance of %s but returned a %s', DataRecords::class, TypeHandling::getTypeForValue($records)), 1563978776);
             }
